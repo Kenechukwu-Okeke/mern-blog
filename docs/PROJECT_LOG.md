@@ -86,3 +86,18 @@ Decision for M3: the image gate fails on High and Critical findings that have a 
 | Added signature and SBOM verification to the publish job | Confirmed in the following run |
 
 Still to do for M7: show a pull request being blocked by a gate in GitHub itself. So far the failing cases were run locally.
+
+## 2027-01-01 - Pause (laptop battery)
+
+| Action | Result |
+|---|---|
+| Second pipeline run ([53151755280](https://github.com/Kenechukwu-Okeke/mern-blog/actions/runs/53151755280)) | All 7 jobs passed; both image signatures and SBOM attestations verified |
+| Stopped the local Compose stack | Data kept. The test database holds the posts created by the ZAP scan; `docker compose down -v` clears it |
+
+### Where to resume
+
+M0 to M3 are done. Next is M4 (Vault).
+
+1. Get approval for a self-hosted GitHub runner on this laptop, used only by the deploy job on `dev` with manual approval. This is the one open decision from [PLAN](PLAN.md).
+2. M4 Vault, M5 Kubernetes (kind), M6 Kyverno with signature verification, M7 demonstrations and final documentation.
+3. Before M5, close Chrome to free memory.
