@@ -76,3 +76,13 @@ Decision for M3: the image gate fails on High and Critical findings that have a 
 | Ran the dependency gate on upstream lockfiles | Blocked: 16 critical, 185 high ([output](evidence/gates/trivy-deps-upstream.txt)) |
 | Recorded the two upstream secrets in `.gitleaksignore` | New secrets still fail the scan |
 | Wrote `.github/workflows/pipeline.yml` | Actions pinned to commit SHAs; scanners installed by checksum; images signed only after all gates pass |
+
+## 2027-01-01 - M3 first pipeline run
+
+| Action | Result |
+|---|---|
+| Pushed and watched [run 53151150815](https://github.com/Kenechukwu-Okeke/mern-blog/actions/runs/53151150815) | All 7 jobs passed; both images pushed to GHCR and signed |
+| Saved the run's reports | `docs/evidence/ci-run-1/` |
+| Added signature and SBOM verification to the publish job | Confirmed in the following run |
+
+Still to do for M7: show a pull request being blocked by a gate in GitHub itself. So far the failing cases were run locally.

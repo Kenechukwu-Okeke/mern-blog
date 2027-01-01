@@ -2,7 +2,7 @@
 
 A delivery pipeline that enforces security before and during deployment, built around [kamlnskll/mern-blog](https://github.com/kamlnskll/mern-blog) (original application by its author; see the [assessment](docs/01-application-assessment.md) for what was changed).
 
-Status: application hardened, tested and containerised. The pipeline, Vault and Kubernetes are still to come; see the [plan](docs/PLAN.md).
+Status: application hardened, tested and containerised. The [pipeline](.github/workflows/pipeline.yml) tests, scans, signs and publishes the images. Vault, Kubernetes and admission policies are still to come; see the [plan](docs/PLAN.md).
 
 ## Run with Docker Compose
 

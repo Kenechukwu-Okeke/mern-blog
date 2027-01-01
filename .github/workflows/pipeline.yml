@@ -139,5 +139,11 @@ jobs:
             cosign sign --yes "$digest"
             trivy image --format cyclonedx -o "$name.cdx.json" "$ref:$GITHUB_SHA"
             cosign attest --yes --type cyclonedx --predicate "$name.cdx.json" "$digest"
+            # Prove the signature and SBOM verify against this workflow's identity and nothing else.
+            identity="https://github.com/$GITHUB_WORKFLOW_REF"
+            issuer=https://token.actions.githubusercontent.com
+            cosign verify --certificate-identity "$identity" --certificate-oidc-issuer "$issuer" "$digest" > /dev/null
+            cosign verify-attestation --type cyclonedx --certificate-identity "$identity" --certificate-oidc-issuer "$issuer" "$digest" > /dev/null
+            echo "Verified: $digest"
             echo "- \`$digest\`" >> "$GITHUB_STEP_SUMMARY"
           done

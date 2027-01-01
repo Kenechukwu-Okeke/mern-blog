@@ -1,0 +1,63 @@
+openapi: 3.0.3
+info: { title: Blog API, version: "1.0" }
+servers: [{ url: "http://localhost:8080" }]
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer }
+  schemas:
+    Post:
+      type: object
+      properties:
+        title: { type: string, example: Hello }
+        shortDesc: { type: string, example: Short }
+        body: { type: string, example: Body }
+        img: { type: string, example: "https://example.com/a.png" }
+  parameters:
+    id: { name: id, in: path, required: true, schema: { type: string, example: "000000000000000000000000" } }
+paths:
+  /api/users/register:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                firstName: { type: string, example: A }
+                lastName: { type: string, example: B }
+                email: { type: string, example: zap@example.com }
+                password: { type: string, example: zap-password-123 }
+      responses: { "201": { description: created } }
+  /api/users/login:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email: { type: string, example: zap@example.com }
+                password: { type: string, example: zap-password-123 }
+      responses: { "200": { description: ok } }
+  /api/posts:
+    get:
+      security: [{ bearer: [] }]
+      responses: { "200": { description: ok } }
+    post:
+      security: [{ bearer: [] }]
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/Post" } } } }
+      responses: { "201": { description: created } }
+  /api/posts/{id}:
+    parameters: [{ $ref: "#/components/parameters/id" }]
+    get:
+      security: [{ bearer: [] }]
+      responses: { "200": { description: ok } }
+    delete:
+      security: [{ bearer: [] }]
+      responses: { "200": { description: ok } }
+  /api/posts/edit/{id}:
+    parameters: [{ $ref: "#/components/parameters/id" }]
+    put:
+      security: [{ bearer: [] }]
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/Post" } } } }
+      responses: { "200": { description: ok } }

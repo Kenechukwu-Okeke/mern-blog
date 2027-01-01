@@ -22,7 +22,7 @@ DevSecOps Secure Software Delivery Platform. Security is enforced before and dur
 | M0 Setup | Host tools, repository, decisions below | `docker run hello-world` works and the repository exists |
 | M1 Application (done locally 2027-01-01) | Bring in the forked app, remove committed secrets and `node_modules`, fix what stops it running, add tests | Register, log in and CRUD work locally |
 | M2 Containers (done 2027-01-01) | Dockerfiles, Compose, health endpoint, non-root | The app works through Compose with no secrets in images |
-| M3 CI and security gates | Build and test, secret scan, Semgrep, dependency scan, Trivy, ZAP, SBOM, signing | Each gate has been seen to fail and then pass |
+| M3 CI and security gates (done 2027-01-01) | Build and test, secret scan, Semgrep, dependency scan, Trivy, ZAP, SBOM, signing | Each gate has been seen to fail and then pass |
 | M4 Vault | KV secrets, policies, GitHub OIDC and Kubernetes auth | The pipeline and the backend read secrets with no stored tokens |
 | M5 Kubernetes | kind cluster, manifests, RBAC, network policies, Gateway or Traefik | The app runs with restricted security contexts |
 | M6 Admission | Kyverno policies and image signature verification | Insecure deployments are rejected |
