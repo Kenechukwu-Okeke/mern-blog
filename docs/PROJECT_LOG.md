@@ -64,3 +64,15 @@ Decision for M3: the image gate fails on High and Critical findings that have a 
 |---|---|
 | Owner approved committing and pushing to `dev` after each milestone | Standing approval |
 | Committed and pushed the container work; made `dev` the default branch | Visitors now see the hardened code first |
+
+## 2027-01-01 - M3 CI and security gates (local tuning)
+
+| Action | Result |
+|---|---|
+| Added Semgrep with registry rulesets and three rules for this app's flaws (`security/semgrep/rules.yml`) | Current code: 0 findings. Upstream: blocked ([output](evidence/gates/semgrep-upstream.txt)) |
+| Added ZAP baseline and authenticated API scan (`scripts/ci/zap.sh`) | First run failed on two Medium CSP findings |
+| Removed `unsafe-inline`, added isolation and permissions headers | Fixed one; the image wildcard is an accepted risk until 2027-04-01 (`security/zap/accepted.json`). Gate passes ([baseline](evidence/gates/zap-baseline.html), [API](evidence/gates/zap-api.html)) |
+| Noted that the active scan writes data | It created 825 posts in the test database; run it only against a throwaway stack |
+| Ran the dependency gate on upstream lockfiles | Blocked: 16 critical, 185 high ([output](evidence/gates/trivy-deps-upstream.txt)) |
+| Recorded the two upstream secrets in `.gitleaksignore` | New secrets still fail the scan |
+| Wrote `.github/workflows/pipeline.yml` | Actions pinned to commit SHAs; scanners installed by checksum; images signed only after all gates pass |

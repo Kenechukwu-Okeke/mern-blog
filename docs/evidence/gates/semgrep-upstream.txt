@@ -1,0 +1,40 @@
+                   
+                   
+┌─────────────────┐
+│ 5 Code Findings │
+└─────────────────┘
+                           
+    api/controllers/post.js
+   ❯❯❱ security.semgrep.request-body-written-to-database
+          ❰❰ Blocking ❱❱
+          The whole request body is written to the database. Copy only the allowed fields.
+                                                                                          
+            4┆ const newPost = new Post(req.body)
+            ⋮┆----------------------------------------
+           22┆ {
+           23┆   // $set is a MongoDB operator that replaces the value of a field with the specified
+               value.                                                                               
+           24┆   $set: req.body,
+           25┆ },
+                           
+    api/controllers/user.js
+   ❯❯❱ security.semgrep.privilege-from-request-body
+          ❰❰ Blocking ❱❱
+          A role or privilege flag is taken from the request body, so callers can grant it to themselves.
+                                                                                                         
+           10┆ const { firstName, lastName, email, password, isAdmin } = req.body
+                
+    api/index.js
+    ❯❱ security.semgrep.cors-any-origin
+          ❰❰ Blocking ❱❱
+          CORS is enabled for every origin.
+                                           
+           16┆ app.use(cors())
+                      
+    api/routes/User.js
+    ❯❱ security.semgrep.cors-any-origin
+          ❰❰ Blocking ❱❱
+          CORS is enabled for every origin.
+                                           
+           10┆ router.use(cors())
+

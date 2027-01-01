@@ -1,0 +1,7 @@
+[
+  {
+    "name": "CSP: Wildcard Directive",
+    "reason": "img-src allows any https: source because post images are user-supplied URLs. Script, style and object sources stay restricted.",
+    "expires": "2027-04-01"
+  }
+]

@@ -1,0 +1,3 @@
+# Secrets committed upstream in api/.env before this project. Already public, treated as compromised and never reused.
+f0a0d3201b39c575c951ece2e308823bc80e39cf:api/.env:generic-api-key:3
+f0a0d3201b39c575c951ece2e308823bc80e39cf:api/.env:generic-api-key:5

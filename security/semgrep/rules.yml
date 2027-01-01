@@ -1,0 +1,28 @@
+rules:
+  # These rules come from the flaws found in the upstream application (see the assessment).
+  - id: privilege-from-request-body
+    message: A role or privilege flag is taken from the request body, so callers can grant it to themselves.
+    severity: ERROR
+    languages: [javascript]
+    metadata: { cwe: CWE-915 }
+    patterns:
+      - pattern-either:
+          - pattern: "const {..., isAdmin, ...} = req.body"
+          - pattern: "const {..., isAdmin, ...} = req.body ?? {}"
+          - pattern: req.body.isAdmin
+          - pattern: req.body.role
+  - id: request-body-written-to-database
+    message: The whole request body is written to the database. Copy only the allowed fields.
+    severity: ERROR
+    languages: [javascript]
+    metadata: { cwe: CWE-915 }
+    patterns:
+      - pattern-either:
+          - pattern: "{$set: req.body}"
+          - pattern: new $MODEL(req.body)
+          - pattern: $MODEL.create(req.body)
+  - id: cors-any-origin
+    message: CORS is enabled for every origin.
+    severity: WARNING
+    languages: [javascript]
+    pattern: $APP.use(cors())
