@@ -1,0 +1,61 @@
+x-hardening: &hardening
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  restart: unless-stopped
+
+services:
+  mongo:
+    image: mongo:8@sha256:34be06c7f5c32c92e765027e9a06b6dd7765906e724a809e3e988155695bf236
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD_FILE: /run/secrets/mongo_root_password
+    secrets: [mongo_root_password]
+    volumes: [mongo-data:/data/db]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 768m
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+
+  api:
+    <<: *hardening
+    build: ./api
+    image: mern-blog-api:local
+    environment:
+      MONGO_FILE: /run/secrets/mongo_uri
+      JWT_SECRET_FILE: /run/secrets/jwt_secret
+      ADMIN_EMAIL_FILE: /run/secrets/admin_email
+      ADMIN_PASSWORD_FILE: /run/secrets/admin_password
+      TRUST_PROXY: "1"
+    secrets: [mongo_uri, jwt_secret, admin_email, admin_password]
+    depends_on:
+      mongo: { condition: service_healthy }
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD", "/nodejs/bin/node", "-e", "fetch('http://127.0.0.1:8080/readyz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 10s
+      retries: 6
+
+  web:
+    <<: *hardening
+    build: ./client
+    image: mern-blog-web:local
+    ports: ["127.0.0.1:8080:8080"]
+    tmpfs: [/tmp]
+    depends_on:
+      api: { condition: service_healthy }
+    mem_limit: 128m
+
+secrets:
+  mongo_root_password: { file: ./secrets/mongo_root_password }
+  mongo_uri: { file: ./secrets/mongo_uri }
+  jwt_secret: { file: ./secrets/jwt_secret }
+  admin_email: { file: ./secrets/admin_email }
+  admin_password: { file: ./secrets/admin_password }
+
+volumes:
+  mongo-data:

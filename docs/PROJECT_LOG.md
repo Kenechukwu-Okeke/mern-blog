@@ -32,3 +32,35 @@ One entry per action: what was done, why, and the result. This is the raw materi
 | Refreshed the graphify code graph | 182 nodes, 359 edges; 4 JSX files only partly parsed |
 
 Not checked: the pages have not been clicked through in a browser.
+
+## 2027-01-01 - Publish M1
+
+| Action | Result |
+|---|---|
+| Set this repository's git email to the GitHub no-reply address | Personal email stays out of public history |
+| Kept `docs/reference/original-guide.md` out of git | Personal working notes |
+| Scanned the files to be published with gitleaks, then committed | `28e1f51`, no leaks |
+| Forked upstream and pushed `dev` | https://github.com/Kenechukwu-Okeke/mern-blog (`master` is the untouched original) |
+
+## 2027-01-01 - M2 Containers
+
+| Action | Result |
+|---|---|
+| Wrote multi-stage Dockerfiles with base images pinned by digest | API on distroless Node 24; web on Alpine 3.24 with Nginx |
+| Wrote `compose.yaml` with MongoDB, file-based secrets, read-only roots, dropped capabilities, memory limits | All three services healthy |
+| Added `scripts/gen-dev-secrets.sh` | Random local secrets in ignored `secrets/` |
+| Tested through Nginx | Page and deep link 200, API without token 401, admin creates a post 201 |
+| First Trivy scan of `nginxinc/nginx-unprivileged:stable-alpine-slim` build | 4 critical, 18 high ([report](evidence/trivy/web-before-patching.txt)) |
+| Added `apk upgrade` | 4 critical, 2 high remained, all in Nginx from nginx.org's repository |
+| Rebuilt on plain Alpine with its Nginx 1.30.9 package | 0 findings ([report](evidence/trivy/web-after-patching.txt)) |
+| Scanned the API image | 1 high (`libc6`, no fix released), 32 medium, 13 low, no secrets ([report](evidence/trivy/api.txt)) |
+| Scanned Dockerfiles with `trivy config` | One low finding each: no `HEALTHCHECK`. Health checks are defined in Compose and later in Kubernetes |
+
+Decision for M3: the image gate fails on High and Critical findings that have a fix available; unfixed ones are reported.
+
+## 2027-01-01 - Publish M2
+
+| Action | Result |
+|---|---|
+| Owner approved committing and pushing to `dev` after each milestone | Standing approval |
+| Committed and pushed the container work; made `dev` the default branch | Visitors now see the hardened code first |
